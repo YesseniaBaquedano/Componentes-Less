@@ -1,0 +1,90 @@
+header {
+    .flex();
+    .flex-col();
+    background-color: @background-white;
+    box-shadow: @shadow-md;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    
+    @media (min-width: #breakpoints[tablet]) {
+        .flex-row();
+        .justify-between();
+        .items-center();
+    }
+    
+    .branding {
+        .flex();
+        .flex-row();
+        .flex-grow();
+        .items-center();
+        .gap-2();
+        padding: 0px 1rem;
+        
+        @media (min-width: #breakpoints[tablet]) {
+            .flex-grow-0();
+        }
+        
+        h1 {
+            margin: 0px;
+            font-size: 1.25rem;
+            width: max-content;
+            color: @background-primary;
+            font-weight: bold;
+        }
+        
+        a.logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: @background-primary;
+            text-decoration: none;
+            transition: @transition-normal;
+            
+            &:hover {
+                color: @background-primary-dark;
+            }
+        }
+        
+        img {
+            height: 48px;
+            object-fit: cover;
+        }
+    }
+    
+    nav {
+        ul {
+            .flex();
+            .flex-col();
+            .gap-2();
+            list-style: none;
+            padding: 0px;
+            margin: 0px;
+            
+            @media (min-width: #breakpoints[tablet]) {
+                .flex-row();
+            }
+            
+            li {
+                a {
+                    color: @text-primary;
+                    text-decoration: none;
+                    display: inline-block;
+                    padding: 0.5rem 0.75rem;
+                    transition: @transition-normal;
+                    font-weight: 500;
+                    border-radius: 6px;
+                    
+                    &:hover {
+                        background-color: @background-primary-light;
+                        color: @background-primary;
+                    }
+                    
+                    &.active {
+                        background-color: @background-primary;
+                        color: @text-white;
+                    }
+                }
+            }
+        }
+    }
+}
